@@ -20,6 +20,8 @@ export const VisitsStackNavigator: React.FC = () => (
       headerShown: true,
       ...nativeStackHeaderOptions,
       animation: 'slide_from_right',
+      animationDuration: 320,
+      gestureEnabled: true,
     }}
   >
     <Stack.Screen
@@ -33,6 +35,7 @@ export const VisitsStackNavigator: React.FC = () => (
       options={({ route }) => ({
         title: route.params?.visitId ? 'Reagendar visita' : 'Agendar visita',
         animation: 'slide_from_bottom',
+        animationDuration: 320,
       })}
     />
     <Stack.Screen

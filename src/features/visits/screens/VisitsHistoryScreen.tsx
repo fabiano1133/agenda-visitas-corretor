@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Ionicons } from '@expo/vector-icons';
 
 import type { VisitsStackParamList } from '../../../app/navigation/stacks/VisitsStackNavigator';
-import { ChipRow, Chip, Button } from '../../../shared/components';
+import { ChipRow, Chip, Button, SkeletonBlock } from '../../../shared/components';
 import { theme } from '../../../shared/theme';
 import { visitsService } from '../services/visitsService';
 import type { Visit, VisitStatus } from '../types';
@@ -48,7 +48,22 @@ export const VisitsHistoryScreen: React.FC = () => {
       {renderFilters()}
       {isLoading && !data ? (
         <View style={styles.emptyContent}>
-          <Text style={styles.loadingText}>Carregando histórico...</Text>
+          <View style={{ width: '100%', gap: theme.spacing.sm }}>
+            {Array.from({ length: 3 }).map((_, idx) => (
+              <View key={idx} style={styles.card}>
+                <View style={styles.cardContent}>
+                  <View style={styles.cardIconWrap}>
+                    <SkeletonBlock width={20} height={20} style={{ borderRadius: 10 }} />
+                  </View>
+                  <View style={styles.cardText}>
+                    <SkeletonBlock width="70%" height={14} style={{ marginBottom: theme.spacing.xxs }} />
+                    <SkeletonBlock width="55%" height={12} style={{ marginBottom: theme.spacing.xxs }} />
+                    <SkeletonBlock width="65%" height={12} />
+                  </View>
+                </View>
+              </View>
+            ))}
+          </View>
         </View>
       ) : isError ? (
         <View style={styles.emptyContent}>

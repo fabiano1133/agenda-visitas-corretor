@@ -6,7 +6,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Ionicons } from '@expo/vector-icons';
 
 import type { VisitsStackParamList } from '../../../app/navigation/stacks/VisitsStackNavigator';
-import { Button } from '../../../shared/components';
+import { Button, SkeletonBlock } from '../../../shared/components';
 import { theme } from '../../../shared/theme';
 import { visitsService } from '../services/visitsService';
 
@@ -59,9 +59,44 @@ export const VisitDetailScreen: React.FC = () => {
 
   if (isLoading || !visit) {
     return (
-      <View style={[styles.center, styles.screen]}>
-        <Text style={styles.loadingText}>Carregando...</Text>
-      </View>
+      <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+        <View style={styles.iconWrap}>
+          <SkeletonBlock width={44} height={44} style={{ borderRadius: 22 }} />
+        </View>
+
+        <View style={styles.card}>
+          <View style={styles.headerRow}>
+            <View style={styles.headerText}>
+              <SkeletonBlock width="80%" height={16} style={{ marginBottom: theme.spacing.xxs }} />
+              <SkeletonBlock width="55%" height={12} />
+            </View>
+            <View style={styles.statusPills}>
+              <View style={styles.statusPill}>
+                <SkeletonBlock width={90} height={14} style={{ borderRadius: theme.radius.full }} />
+              </View>
+              <View style={[styles.statusPill, styles.confirmationPill]}>
+                <SkeletonBlock width={70} height={14} style={{ borderRadius: theme.radius.full }} />
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.infoRow}>
+            <SkeletonBlock width={16} height={16} style={{ borderRadius: 8, marginRight: theme.spacing.xs }} />
+            <SkeletonBlock width="65%" height={12} />
+          </View>
+
+          <View style={styles.section}>
+            <SkeletonBlock width="55%" height={12} style={{ marginBottom: theme.spacing.xxs }} />
+            <SkeletonBlock width="95%" height={14} />
+            <SkeletonBlock width="85%" height={14} style={{ marginTop: theme.spacing.xxs }} />
+          </View>
+
+          <View style={styles.actions}>
+            <SkeletonBlock width="45%" height={44} />
+            <SkeletonBlock width="45%" height={44} />
+          </View>
+        </View>
+      </ScrollView>
     );
   }
 

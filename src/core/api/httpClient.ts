@@ -9,6 +9,8 @@ export const httpClient = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
+console.log('API_V1', API_V1);
+
 let isRefreshing = false;
 let failedQueue: Array<{
   resolve: (token: string) => void;

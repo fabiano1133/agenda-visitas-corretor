@@ -21,6 +21,8 @@ export const PropertiesStackNavigator: React.FC = () => (
       ...nativeStackHeaderOptions,
       // transição padrão entre telas de imóveis
       animation: 'slide_from_right',
+      animationDuration: 320,
+      gestureEnabled: true,
     }}
   >
     <Stack.Screen
@@ -35,6 +37,7 @@ export const PropertiesStackNavigator: React.FC = () => (
         title: 'Novo imóvel',
         // abertura do formulário com sensação de modal
         animation: 'slide_from_bottom',
+        animationDuration: 320,
       }}
     />
     <Stack.Screen

@@ -4,15 +4,20 @@
  */
 
 export const colors = {
-  primary: '#E76F51',
-  primaryLight: '#F08A6C',
-  primaryDark: '#D65A3A',
-  backgroundGradientStart: '#F7F3EF',
-  backgroundGradientEnd: '#EFE8E2',
-  background: '#F7F3EF',
+  primary: '#2563EB',
+  primaryLight: '#3B82F6',
+  primaryDark: '#1D4ED8',
+  backgroundGradientStart: '#F9FAFB',
+  backgroundGradientEnd: '#EEF2FF',
+  background: '#F9FAFB',
   surface: '#FFFFFF',
-  textPrimary: '#1F2933',
+  textPrimary: '#111827',
   textSecondary: '#6B7280',
+  /**
+   * Alias semântico do design system para textos secundários/labels.
+   * (Mantido como chave extra para facilitar reutilização em componentes futuros.)
+   */
+  label: '#6B7280',
   border: '#E5E7EB',
   error: '#DC2626',
   success: '#059669',
@@ -20,9 +25,9 @@ export const colors = {
 } as const;
 
 export const colorsDark = {
-  primary: '#E76F51',
-  primaryLight: '#F08A6C',
-  primaryDark: '#D65A3A',
+  primary: '#2563EB',
+  primaryLight: '#3B82F6',
+  primaryDark: '#1D4ED8',
   backgroundGradientStart: '#1F2933',
   backgroundGradientEnd: '#111827',
   background: '#111827',
@@ -55,8 +60,8 @@ export const radius = {
 
 export const typography = {
   fontSizes: {
-    xs: 12,
-    sm: 14,
+    xs: 12, // label (12–13px)
+    sm: 13, // label (12–13px)
     md: 16,
     lg: 18,
     xl: 20,

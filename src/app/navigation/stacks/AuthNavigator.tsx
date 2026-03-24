@@ -18,6 +18,8 @@ export const AuthNavigator: React.FC = () => {
         headerShown: false,
         // transição moderna entre Login e Registro
         animation: 'slide_from_right',
+        animationDuration: 320,
+        gestureEnabled: true,
       }}
     >
       <Stack.Screen

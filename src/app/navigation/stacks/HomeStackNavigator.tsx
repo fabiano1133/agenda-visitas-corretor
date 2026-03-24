@@ -20,12 +20,14 @@ export const HomeStackNavigator: React.FC = () => (
       headerShown: true,
       ...nativeStackHeaderOptions,
       animation: 'slide_from_right',
+      animationDuration: 320,
+      gestureEnabled: true,
     }}
   >
     <Stack.Screen
       name="HomeMain"
       component={HomeScreen}
-      options={{ title: 'Início' }}
+        options={{ title: 'Início', headerShown: false }}
     />
     <Stack.Screen
       name="UserProfile"

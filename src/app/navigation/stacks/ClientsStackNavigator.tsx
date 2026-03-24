@@ -18,6 +18,8 @@ export const ClientsStackNavigator: React.FC = () => (
       headerShown: true,
       ...nativeStackHeaderOptions,
       animation: 'slide_from_right',
+      animationDuration: 320,
+      gestureEnabled: true,
     }}
   >
     <Stack.Screen
@@ -31,6 +33,7 @@ export const ClientsStackNavigator: React.FC = () => (
       options={{
         title: 'Novo cliente',
         animation: 'slide_from_bottom',
+        animationDuration: 320,
       }}
     />
   </Stack.Navigator>

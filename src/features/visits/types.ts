@@ -8,6 +8,7 @@ export type Visit = {
   /** Observações do imóvel (property.notes) vindas do backend. */
   propertyNotes?: string;
   clientName: string;
+  clientPhone?: string;
   date: string;
   status: VisitStatus;
   /** Status de confirmação vindo diretamente do backend (PENDENTE, CONFIRMADO, RECUSADO). */

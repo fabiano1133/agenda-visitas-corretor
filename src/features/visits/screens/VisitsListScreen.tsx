@@ -12,7 +12,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Ionicons } from '@expo/vector-icons';
 
 import type { VisitsStackParamList } from '../../../app/navigation/stacks/VisitsStackNavigator';
-import { Button, ChipRow, Chip } from '../../../shared/components';
+import { Button, ChipRow, Chip, SkeletonBlock } from '../../../shared/components';
 import { theme } from '../../../shared/theme';
 import { visitsService } from '../services/visitsService';
 import type { Visit } from '../types';
@@ -105,7 +105,28 @@ export const VisitsListScreen: React.FC = () => {
 
       {isLoading && !data ? (
         <View style={styles.emptyWrap}>
-          <Text style={styles.loadingText}>Carregando visitas...</Text>
+          {Array.from({ length: 3 }).map((_, idx) => (
+            <View key={idx} style={styles.card}>
+              <View style={styles.cardContent}>
+                <View style={styles.cardIconWrap}>
+                  <SkeletonBlock width={20} height={20} style={{ borderRadius: 10 }} />
+                </View>
+                <View style={styles.cardText}>
+                  <View style={styles.cardHeaderRow}>
+                    <SkeletonBlock width="70%" height={14} />
+                    <View style={styles.statusPill}>
+                      <SkeletonBlock width={100} height={14} />
+                    </View>
+                  </View>
+                  <SkeletonBlock width="55%" height={12} style={{ marginTop: theme.spacing.xxs }} />
+                  <View style={styles.dateRow}>
+                    <SkeletonBlock width={70} height={12} />
+                    <SkeletonBlock width="65%" height={12} />
+                  </View>
+                </View>
+              </View>
+            </View>
+          ))}
         </View>
       ) : isError ? (
         <View style={styles.emptyWrap}>
@@ -147,7 +168,11 @@ export const VisitsListScreen: React.FC = () => {
                       {item.propertyTitle}
                     </Text>
                     <View style={[styles.statusPill, item.status === 'done' && styles.statusPillDone, item.status === 'canceled' && styles.statusPillCanceled]}>
-                      <Text style={[styles.statusPillText, item.status === 'canceled' && styles.statusPillTextCanceled]}>
+                      <Text
+                        style={[styles.statusPillText, item.status === 'canceled' && styles.statusPillTextCanceled]}
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                      >
                         {getStatusLabel(item.status)}
                       </Text>
                     </View>
@@ -162,7 +187,9 @@ export const VisitsListScreen: React.FC = () => {
                       color={theme.colors.textSecondary}
                       style={styles.dateIcon}
                     />
-                    <Text style={styles.date}>{formatBackendDateTime(item.date)}</Text>
+                    <Text style={styles.date} numberOfLines={1}>
+                      {formatBackendDateTime(item.date)}
+                    </Text>
                   </View>
                   {item.propertyNotes ? (
                     <>
@@ -220,7 +247,7 @@ const styles = StyleSheet.create({
   },
   cardContent: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
   },
   cardIconWrap: {
     width: 40,
@@ -231,11 +258,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: theme.spacing.sm,
   },
-  cardText: { flex: 1 },
+  cardText: { flex: 1, flexShrink: 1 },
   property: {
     fontSize: theme.typography.fontSizes.md,
     fontWeight: theme.typography.fontWeights.semibold,
     color: theme.colors.textPrimary,
+    flex: 1,
+    flexShrink: 1,
+    minWidth: 0,
   },
   client: {
     fontSize: theme.typography.fontSizes.sm,
@@ -254,6 +284,9 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing.xxs,
     borderRadius: theme.radius.full,
     backgroundColor: theme.colors.primaryLight + '30',
+    alignSelf: 'flex-start',
+    flexShrink: 0,
+    maxWidth: 130,
   },
   statusPillDone: {
     backgroundColor: theme.colors.textSecondary + '30',
@@ -291,5 +324,6 @@ const styles = StyleSheet.create({
   date: {
     fontSize: theme.typography.fontSizes.xs,
     color: theme.colors.textSecondary,
+    flexShrink: 1,
   },
 });

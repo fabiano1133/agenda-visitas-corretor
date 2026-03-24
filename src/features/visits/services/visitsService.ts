@@ -30,6 +30,7 @@ function dtoToVisit(dto: VisitDto): Visit {
     propertyTitle: dto.property?.title ?? '',
     propertyNotes: dto.property?.notes,
     clientName: dto.client?.name ?? '',
+    clientPhone: dto.client?.phone,
     date: dto.scheduledAt,
     status: DTO_TO_STATUS[dto.status],
     confirmationStatus: dto.confirmationStatus,
